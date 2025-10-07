@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Técnicas de Diseño y Gestión de Pruebas de Software</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #00a6ff;
+            --dark-blue: #003366;
+            --light-blue: #e6f3ff;
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--dark-blue), var(--primary-color));
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            border-radius: 0 0 30px 30px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .nav-menu {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        .nav-menu ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .nav-menu li {
+            display: inline-block;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--primary-color);
+            padding: 12px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: block;
+            font-weight: 600;
+            border: 2px solid transparent;
+        }
+
+        .nav-menu a:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,102,204,0.3);
+        }
+
+        .section {
+            background: var(--white);
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section h2 {
+            color: var(--primary-color);
+            font-size: 2em;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-number {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .subsection {
+            margin: 30px 0;
+            padding: 25px;
+            background: var(--light-blue);
+            border-left: 5px solid var(--primary-color);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .subsection:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,102,204,0.2);
+        }
+
+        .subsection h3 {
+            color: var(--dark-blue);
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid var(--light-blue);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,102,204,0.2);
+            border-color: var(--primary-color);
+        }
+
+        .card h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 8px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        .highlight-box h4 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .example-box {
+            background: #f8f9fa;
+            border-left: 4px solid var(--secondary-color);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .technique-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .technique-list li {
+            padding: 15px;
+            margin: 10px 0;
+            background: var(--white);
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+
+        .technique-list li:hover {
+            background: var(--light-blue);
+            transform: translateX(5px);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,102,204,0.4);
+        }
+
+        .collapsible {
+            background: var(--primary-color);
+            color: var(--white);
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 1.1em;
+            border-radius: 10px;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .collapsible:hover {
+            background: var(--secondary-color);
+        }
+
+        .collapsible:after {
+            content: '\002B';
+            color: var(--white);
+            font-weight: bold;
+            float: right;
+            margin-left: 5px;
+        }
+
+        .collapsible.active:after {
+            content: "\2212";
+        }
+
+        .content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: var(--light-blue);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .content-inner {
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--light-blue);
+        }
+
+        th {
+            background: var(--primary-color);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: var(--light-blue);
+        }
+
+        .resources {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .resource-link {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--light-blue), var(--white));
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-dark);
+            border-left: 5px solid var(--primary-color);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .resource-link:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 12px rgba(0,102,204,0.2);
+        }
+
+        footer {
+            background: var(--dark-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            border-radius: 30px 30px 0 0;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .nav-menu ul {
+                flex-direction: column;
+            }
+
+            .section {
+                padding: 25px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-color);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,102,204,0.4);
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-to-top:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <header>
+        <h1>Técnicas de Diseño y Gestión de Pruebas de Software</h1>
+        <p>Johan Tapia PhD - ISTQB Foundation Level</p>
+    </header>
+
+    <div class="container">
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="#intro">Introducción</a></li>
+                <li><a href="#caja-negra">Caja Negra</a></li>
+                <li><a href="#caja-blanca">Caja Blanca</a></li>
+                <li><a href="#experiencia">Experiencia</a></li>
+                <li><a href="#gestion">Gestión</a></li>
+                <li><a href="#recursos">Recursos</a></li>
+            </ul>
+        </nav>
+
+        <section id="intro" class="section">
+            <h2><span class="section-number">01</span> Introducción</h2>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <h4>Bienvenida</h4>
+                    <p>Aprenderemos cómo diseñar pruebas de software de manera profesional. Los conceptos son aplicables para cualquier persona que trabaje en calidad de software.</p>
+                </div>
+                <div class="card">
+                    <h4>Analogía Introductoria</h4>
+                    <p>Imaginen que son inspectores de calidad en una fábrica de autos. Las técnicas de diseño de pruebas son formas inteligentes de probar sin verificar cada detalle.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="caja-negra" class="section">
+            <h2><span class="section-number">02</span> Técnicas de Caja Negra</h2>
+            
+            <div class="highlight-box">
+                <h4>¿Qué es Caja Negra?</h4>
+                <p>Técnica donde probamos el software sin ver su código interno. Solo nos importa <strong>QUÉ</strong> hace el sistema, no <strong>CÓMO</strong> lo hace.</p>
+                <p><strong>Analogía:</strong> Es como probar un cajero automático sin conocer su funcionamiento interno.</p>
+            </div>
+
+            <button class="collapsible">Técnica 1: Partición de Equivalencia</button>
+            <div class="content">
+                <div class="content-inner">
+                    <h4>Definición</h4>
+                    <p>Dividir todos los posibles datos de entrada en grupos donde todos los valores se comportan de manera similar. Luego probamos solo UN valor de cada grupo.</p>
+                    
+                    <div class="example-box">
+                        <strong>Ejemplo Práctico: Campo de Edad (18-65 años)</strong><br><br>
+                        
+                        PARTICIONES VÁLIDAS:<br>
+                        - Grupo 1: Edades entre 18 y 65 años (Ejemplo: 30)<br><br>
+                        
+                        PARTICIONES INVÁLIDAS:<br>
+                        - Grupo 2: Edad menor a 18 (Ejemplo: 15)<br>
+                        - Grupo 3: Edad mayor a 65 (Ejemplo: 70)<br>
+                        - Grupo 4: Valores no numéricos (Ejemplo: "ABC")<br>
+                        - Grupo 5: Campo vacío<br><br>
+                        
+                        Resultado: 5 casos de prueba en lugar de 100+
+                    </div>
+                </div>
+            </div>
+
+            <button class="collapsible">Técnica 2: Análisis de Valores Límite</button>
+            <div class="content">
+                <div class="content-inner">
+                    <h4>Definición</h4>
+                    <p>Probar en los 'bordes' o 'límites' de las particiones. Es donde más errores ocurren.</p>
+                    <p><strong>Regla de Oro:</strong> Probar el valor límite, el valor justo antes y el valor justo después.</p>
+                    
+                    <div class="example-box">
+                        <strong>Ejemplo: Sistema de Descuentos</strong><br><br>
+                        
+                        1-10 productos: 0% descuento<br>
+                        11-50 productos: 10% descuento<br>
+                        51+ productos: 20% descuento<br><br>
+                        
+                        Valores a probar:<br>
+                        - 0, 1, 2 (inicio)<br>
+                        - 10, 11, 12 (cambio 1°/2°)<br>
+                        - 50, 51, 52 (cambio 2°/3°)
+                    </div>
+                </div>
+            </div>
+
+            <button class="collapsible">Técnica 3: Tablas de Decisión</button>
+            <div class="content">
+                <div class="content-inner">
+                    <h4>Definición</h4>
+                    <p>Se usan cuando el resultado depende de MÚLTIPLES condiciones combinadas. Organizamos todas las posibles combinaciones en una tabla.</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Condiciones</th>
+                                <th>R1</th>
+                                <th>R2</th>
+                                <th>R3</th>
+                                <th>R4</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cliente VIP</td>
+                                <td>Sí</td>
+                                <td>Sí</td>
+                                <td>No</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td>Monto > $10K</td>
+                                <td>Sí</td>
+                                <td>No</td>
+                                <td>Sí</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td>Historial bueno</td>
+                                <td>Sí</td>
+                                <td>No</td>
+                                <td>Sí</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Aprobar préstamo</strong></td>
+                                <td><strong>Sí (5%)</strong></td>
+                                <td><strong>Sí (7%)</strong></td>
+                                <td><strong>Sí (8%)</strong></td>
+                                <td><strong>No</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="caja-blanca" class="section">
+            <h2><span class="section-number">03</span> Técnicas de Caja Blanca</h2>
+            
+            <div class="highlight-box">
+                <h4>¿Qué es Caja Blanca?</h4>
+                <p>Cuando SÍ vemos el código interno del programa para diseñar las pruebas. Nos enfocamos en <strong>CÓMO</strong> funciona por dentro.</p>
+                <p><strong>Quién lo usa:</strong> Desarrolladores, testers técnicos, equipos de automatización.</p>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h4>Cobertura de Sentencias</h4>
+                    <p>Cada línea de código debe ejecutarse al menos una vez durante las pruebas.</p>
+                    <div class="example-box">
+                        Línea 1: precio = cantidad × 10<br>
+                        Línea 2: SI es_VIP ENTONCES<br>
+                        Línea 3: precio = precio × 0.8<br><br>
+                        
+                        Prueba 1: VIP=Sí → ejecuta 1,2,3<br>
+                        Prueba 2: VIP=No → ejecuta 1,2
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>Cobertura de Condiciones</h4>
+                    <p>Cada condición lógica debe evaluarse como verdadero y falso.</p>
+                    <div class="example-box">
+                        SI (edad >= 18 Y tiene_ID)<br><br>
+                        
+                        Probar todas las combinaciones:<br>
+                        - Verdadero Y Verdadero<br>
+                        - Verdadero Y Falso<br>
+                        - Falso Y Verdadero<br>
+                        - Falso Y Falso
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>Cobertura de Caminos</h4>
+                    <p>Probar TODAS las rutas posibles que el código puede tomar.</p>
+                    <p><strong>Cuándo usar:</strong> Técnica exhaustiva para código crítico (médico, financiero, seguridad).</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="experiencia" class="section">
+            <h2><span class="section-number">04</span> Técnicas Basadas en Experiencia</h2>
+            
+            <div class="subsection">
+                <h3>Pruebas Exploratorias</h3>
+                <p><strong>Definición:</strong> Diseñar y ejecutar pruebas al mismo tiempo, explorando el sistema libremente.</p>
+                
+                <ul class="technique-list">
+                    <li><strong>Características:</strong> Sesiones de 60-90 minutos con objetivo general pero flexible</li>
+                    <li><strong>Ejemplo:</strong> Probar búsqueda con caracteres especiales, textos largos, campos vacíos</li>
+                    <li><strong>Documentar:</strong> Hallazgos, errores y observaciones durante la sesión</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>Pruebas Basadas en Errores Previos</h3>
+                <p><strong>Principio:</strong> Si encontramos un tipo de error una vez, probablemente existe en otros lugares similares.</p>
+                
+                <div class="example-box">
+                    Defecto encontrado: "Sistema falló con fecha 29/02/2023"<br><br>
+                    
+                    Nuevas pruebas derivadas:<br>
+                    - Probar 29/02/2024 (bisiesto) → Debería ACEPTAR<br>
+                    - Probar 29/02/2025 (no bisiesto) → Debería RECHAZAR<br>
+                    - Probar 31/04/2024 (abril 30 días) → Debería RECHAZAR<br>
+                    - Probar 30/02/2024 (imposible) → Debería RECHAZAR
+                </div>
+            </div>
+        </section>
+
+        <section id="gestion" class="section">
+            <h2><span class="section-number">05</span> Gestión de Pruebas</h2>
+            
+            <button class="collapsible">Plan de Pruebas (IEEE 829)</button>
+            <div class="content">
+                <div class="content-inner">
+                    <p><strong>Definición:</strong> Documento que describe QUÉ vamos a probar, CÓMO lo vamos a hacer, y CUÁNDO lo haremos.</p>
+                    
+                    <h4>10 Secciones del Plan de Pruebas:</h4>
+                    <ol>
+                        <li><strong>Identificación:</strong> Proyecto, versión, responsable, fecha</li>
+                        <li><strong>Introducción:</strong> Alcance, objetivos, referencias</li>
+                        <li><strong>Elementos a probar:</strong> Funcionalidades incluidas y excluidas</li>
+                        <li><strong>Características a probar:</strong> Prioridades (Crítica/Alta/Media/Baja)</li>
+                        <li><strong>Enfoque de pruebas:</strong> Técnicas y tipos de pruebas</li>
+                        <li><strong>Criterios de aceptación/rechazo:</strong> Cuándo aprobar o rechazar</li>
+                        <li><strong>Criterios de suspensión/reanudación:</strong> Cuándo detener y reanudar</li>
+                        <li><strong>Entregables:</strong> Documentos y reportes a entregar</li>
+                        <li><strong>Responsabilidades y cronograma:</strong> Quién hace qué y cuándo</li>
+                        <li><strong>Riesgos y contingencias:</strong> Qué puede salir mal y cómo prepararse</li>
+                    </ol>
+                </div>
+            </div>
+
+            <button class="collapsible">Casos de Prueba</button>
+            <div class="content">
+                <div class="content-inner">
+                    <p><strong>Componentes de un Caso de Prueba:</strong></p>
+                    <ul class="technique-list">
+                        <li>ID: Identificador único</li>
+                        <li>Título: Descripción breve</li>
+                        <li>Objetivo: Qué estamos verificando</li>
+                        <li>Prioridad: Crítica/Alta/Media/Baja</li>
+                        <li>Prerrequisitos: Condiciones previas necesarias</li>
+                        <li>Pasos: Acciones a realizar (numeradas)</li>
+                        <li>Resultado Esperado: Qué debería pasar</li>
+                        <li>Datos de Prueba: Valores específicos a usar</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button class="collapsible">Métodos de Estimación</button>
+            <div class="content">
+                <div class="content-inner">
+                    <div class="card-grid">
+                        <div class="card">
+                            <h4>Por Complejidad</h4>
+                            <p>Baja: 2-4 horas/caso</p>
+                            <p>Media: 4-8 horas/caso</p>
+                            <p>Alta: 8-16 horas/caso</p>
+                        </div>
+                        <div class="card">
+                            <h4>Por Analogía</h4>
+                            <p>Usar proyectos similares del pasado y ajustar por factores (complejidad, equipo, herramientas)</p>
+                        </div>
+                        <div class="card">
+                            <h4>Técnica Delphi</h4>
+                            <p>Estimaciones independientes del equipo, discusión de diferencias, consenso final</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h3>Métricas Clave de Pruebas</h3>
+                <ul class="technique-list">
+                    <li><strong>Progreso de ejecución:</strong> (Casos ejecutados / Total) × 100</li>
+                    <li><strong>Tasa de defectos:</strong> Defectos encontrados / Casos ejecutados</li>
+                    <li><strong>Distribución de severidad:</strong> Crítico, Alto, Medio, Bajo</li>
+                    <li><strong>Tasa de aprobación:</strong> Casos pasados vs. fallados</li>
+                    <li><strong>Velocidad del equipo:</strong> Casos por día por tester</li>
+                    <li><strong>Efectividad:</strong> Defectos en pruebas / (Defectos en pruebas + Defectos en producción) > 90%</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="recursos" class="section">
+            <h2><span class="section-number">06</span> Recursos y Próximos Pasos</h2>
+            
+            <div class="subsection">
+                <h3>Ejercicio Práctico: Sistema de Calificaciones</h3>
+                <div class="example-box">
+                    Requisito: Calificar estudiantes según puntos<br>
+                    - 0-59: Reprobado (F)<br>
+                    - 60-69: Suficiente (D)<br>
+                    - 70-79: Regular (C)<br>
+                    - 80-89: Bien (B)<br>
+                    - 90-100: Excelente (A)<br><br>
+                    
+                    Tareas:<br>
+                    1. Identificar particiones de equivalencia<br>
+                    2. Calcular valores límite<br>
+                    3. Escribir un caso de prueba completo
+                </div>
+            </div>
+
+            <h3>Recursos para Práctica</h3>
+            <div class="resources">
+                <a href="https://uitestingplayground.com" target="_blank" class="resource-link">
+                    <strong>01</strong> UI Testing Playground - Desafíos de UI
+                </a>
+                <a href="https://restful-booker.herokuapp.com" target="_blank" class="resource-link">
+                    <strong>02</strong> Restful-Booker API - Practicar pruebas de API
+                </a>
+                <a href="https://www.istqb.org" target="_blank" class="resource-link">
+                    <strong>03</strong> ISTQB Syllabus v4.0 - Documentación oficial
+                </a>
+            </div>
+
+            <div class="highlight-box">
+                <h4>Próxima Clase</h4>
+                <p>Temas a cubrir:</p>
+                <ul>
+                    <li>Automatización de pruebas</li>
+                    <li>Herramientas modernas (Selenium, Postman)</li>
+                    <li>Integración en CI/CD</li>
+                    <li>Pruebas de rendimiento y seguridad</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h3>Checklist de Autoevaluación</h3>
+                <ul class="technique-list">
+                    <li>Entiendo la diferencia entre caja negra y blanca</li>
+                    <li>Sé cuándo usar cada técnica</li>
+                    <li>Puedo identificar particiones de equivalencia</li>
+                    <li>Sé calcular valores límite</li>
+                    <li>Puedo crear una tabla de decisión</li>
+                    <li>Puedo escribir un caso de prueba completo</li>
+                    <li>Sé qué incluir en un plan de pruebas</li>
+                    <li>Entiendo cómo estimar tiempo</li>
+                    <li>Conozco las métricas importantes</li>
+                    <li>Puedo estructurar un proyecto de pruebas</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 - Técnicas de Diseño y Gestión de Pruebas de Software</p>
+        <p>Editado por Johan Manuel Tapia Bueno PhD</p>
+    </footer>
+
+    <div class="scroll-to-top" id="scrollToTop">↑</div>
+
+    <script>
+        // Collapsible sections
+        const coll = document.getElementsByClassName("collapsible");
+        for (let i = 0; i < coll.length; i++) {
+            coll[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                const content = this.nextElementSibling;
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                }
+            });
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+
+            // Scroll to top button
+            const scrollToTop = document.getElementById("scrollToTop");
+            if (winScroll > 300) {
+                scrollToTop.classList.add('visible');
+            } else {
+                scrollToTop.classList.remove('visible');
+            }
+        });
+
+        // Scroll to top functionality
+        document.getElementById("scrollToTop").addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0s';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
